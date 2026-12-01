@@ -1,0 +1,1463 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700;800&display=swap');
+:root{--navy:#102b46;--blue:#1769aa;--teal:#168b91;--ink:#203246;--muted:#68798a;--surface:#f4f8fb;--border:#e1e9ef;--white:#fff;--shadow:0 12px 35px rgba(16,43,70,.07);--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+h1,h2,h3,h4,h5,h6{font-family:'Source Serif 4',serif;color:var(--navy);line-height:1.3}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.container{width:min(1160px,90%);margin:auto}.section{padding:76px 0}.section-alt{background:var(--surface)}.eyebrow{color:var(--teal);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:12px}
+.heading{max-width:760px;margin-bottom:34px}.heading h1,.heading h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:12px}.heading p{color:var(--muted)}
+.institution-header{background:#fff;border-bottom:1px solid var(--border);padding:16px 0}.institution-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.institution-brand{display:flex;align-items:center;gap:17px}.institution-logo{width:66px;height:66px;object-fit:contain}.institution-text{display:flex;flex-direction:column;gap:3px}.institution-name{font-family:Manrope,sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:1.5px;color:var(--navy)}.department-name{font-size:.82rem;font-weight:700;letter-spacing:.8px;color:#42566a;line-height:1.5}
+.department-website{font-size:.85rem;font-weight:700;color:var(--blue);border:1px solid var(--border);padding:10px 16px;border-radius:5px}.department-website:hover{background:var(--blue);color:#fff}
+.site-nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand-mark{width:43px;height:43px;background:var(--navy);color:#fff;display:grid;place-items:center;border-radius:8px;font-weight:800}.brand-name strong{display:block;font-size:.9rem;color:var(--navy)}.brand-name span{font-size:.7rem;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:14px;list-style:none}.nav-links a{font-size:.76rem;font-weight:600;color:#42566a}.nav-links a:hover,.nav-links a.active{color:var(--blue)}.nav-links .apply-link{background:var(--blue);color:#fff;padding:10px 14px;border-radius:5px}.menu-toggle{display:none;background:none;border:0;font-size:1.7rem;color:var(--navy);cursor:pointer}
+.hero{min-height:510px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,30,51,.94),rgba(8,30,51,.72),rgba(8,30,51,.2)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{max-width:760px;padding:90px 0}.hero-label{color:#9bdde0;font-size:.8rem;letter-spacing:2px;font-weight:700;text-transform:uppercase}.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);margin:22px 0;letter-spacing:-2px}.hero p{color:#e0eaf2;font-size:1.08rem;max-width:620px;margin-bottom:28px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 22px;border-radius:5px;font-weight:700;font-size:.9rem;border:1px solid transparent;transition:.25s;cursor:pointer}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--navy);transform:translateY(-2px)}.btn-outline{border-color:rgba(255,255,255,.7);color:#fff}.btn-outline:hover{background:#fff;color:var(--navy)}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.quick-links{position:relative;margin-top:-30px;z-index:2}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}.quick-item{padding:23px;border-right:1px solid var(--border)}.quick-item:last-child{border:0}.quick-item:hover{background:var(--surface)}.quick-item span{color:var(--teal);font-size:1.35rem}.quick-item h3{font-size:.98rem;margin:8px 0 4px}.quick-item p{color:var(--muted);font-size:.8rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.card img{width:100%;height:205px;object-fit:cover}.card-body{padding:22px}.card h3{font-size:1.05rem;margin-bottom:9px}.card p{color:var(--muted);font-size:.88rem;margin-bottom:13px}.read-link{color:var(--blue);font-size:.86rem;font-weight:700}
+.highlights-wrap{position:relative;padding:0 54px}.highlight-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:none}.highlight-track::-webkit-scrollbar{display:none}.highlight-card{position:relative;min-height:270px;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#dfe7ed}.highlight-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(75%)}.highlight-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.88) 58%,rgba(255,255,255,.94))}.highlight-content{position:relative;z-index:1;min-height:270px;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.highlight-tag{font-size:.7rem;font-weight:800;color:var(--blue);background:#fff;padding:5px 9px;border-radius:3px;margin-bottom:14px}.highlight-content h3{font-size:1.1rem;color:#101820;margin-bottom:14px}.highlight-content p{font-size:.78rem;color:#273746;margin-top:auto}.carousel-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;z-index:3}.carousel-btn{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--navy);font-size:1.35rem;cursor:pointer;box-shadow:var(--shadow);pointer-events:auto}.carousel-btn:hover{background:var(--navy);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.stat{background:#fff;border:1px solid var(--border);padding:24px;border-radius:var(--radius)}.stat strong{font-family:Manrope,sans-serif;font-size:2rem;color:var(--blue);display:block}.stat span{color:var(--muted);font-size:.88rem}
+.about-grid,.location-grid,.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:42px;align-items:start}.profile-img{width:100%;height:420px;object-fit:cover;border-radius:var(--radius)}.profile-caption{background:var(--navy);color:#fff;padding:18px;border-radius:0 0 10px 10px}.profile-caption h3{color:#fff}.profile-caption p{color:#c8d9e6;font-size:.86rem}
+.timeline{border-left:2px solid #c7e1ed;padding-left:24px;margin:18px 0 30px 7px}.timeline-item{position:relative;margin-bottom:22px}.timeline-item:before{content:"";position:absolute;left:-31px;top:7px;width:11px;height:11px;background:var(--teal);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #b9dce5}.timeline-item h4{font-size:.95rem}.timeline-item p{font-size:.85rem;color:var(--muted)}.year{color:var(--teal);font-size:.78rem;font-weight:700}
+.person-card{text-align:center}.person-card img{height:220px}.person-card .card-body{padding:16px}.person-card p{margin:0}
+.publication-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}.publication-tools input,.publication-tools select{padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:#fff}.publication-tools input{flex:1;min-width:220px}.publication-year{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;background:#fff}.year-toggle{width:100%;display:flex;justify-content:space-between;padding:18px 22px;border:0;background:#fff;cursor:pointer;color:var(--navy);font-family:Manrope,sans-serif;font-weight:800;font-size:1.1rem}.publication-list{display:none;padding:0 22px 18px}.publication-year.open .publication-list{display:block}.publication-item{padding:16px 0;border-top:1px solid var(--border)}.publication-item h4{font-size:.95rem}.publication-item p{color:var(--muted);font-size:.84rem}.publication-item a{color:var(--blue);font-size:.82rem;font-weight:700}
+.content-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px}.content-row{padding:15px 0;border-top:1px solid var(--border)}.content-row:first-of-type{border-top:0}.content-row h4{font-size:.96rem}.content-row p{color:var(--muted);font-size:.85rem}.location-details{background:#fff;border:1px solid var(--border);padding:30px;border-radius:var(--radius)}.location-details p{color:var(--muted);margin:12px 0}.location-map{min-height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}.location-map iframe{width:100%;height:100%;min-height:380px;border:0}
+.contact-form{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:25px}.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px;border:1px solid var(--border);border-radius:6px;margin-bottom:13px;font:inherit}.contact-form textarea{min-height:130px}
+.cta{background:var(--navy);color:#fff;padding:58px 0}.cta h2{color:#fff;font-size:2rem;margin-bottom:10px}.cta p{color:#c8d9e6}
+footer{background:#0b2035;color:#c8d5e0;padding:48px 0 20px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px;margin-bottom:35px}footer h3{color:#fff;font-size:1rem;margin-bottom:14px}footer p,footer a{color:#aebfcd;font-size:.85rem}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;text-align:center;font-size:.78rem}
+@media(max-width:1100px){.nav-links{gap:9px}.nav-links a{font-size:.68rem}.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.highlights-wrap{padding:0 42px}.carousel-btn{width:36px;height:36px;flex-basis:36px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:#fff;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border);box-shadow:var(--shadow);max-height:75vh;overflow:auto}.nav-links.show{display:flex}.nav-links a{font-size:.9rem}.institution-logo{width:49px;height:49px}.institution-name{font-size:1rem}.department-name{font-size:.65rem}.department-website{font-size:.7rem;padding:8px}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick-item:nth-child(2){border-right:0}.quick-item:nth-child(-n+2){border-bottom:1px solid var(--border)}.grid-3{grid-template-columns:1fr}.highlight-track{grid-auto-columns:85%}.stats{grid-template-columns:repeat(2,1fr)}.about-grid,.location-grid,.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.section{padding:58px 0}}
+@media(max-width:450px){.institution-inner{flex-wrap:wrap}.department-website{display:none}.grid-4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* Header identity and Events navigation updates */
+.institution-brand{flex:1;min-width:0}.lab-logo-link{display:flex;align-items:center;justify-content:flex-end;max-width:330px;padding:8px 0}.
+.lab-wordmark {
+    width: 180px;
+    height: 120px;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+}.department-nav-link{display:inline-flex;align-items:center;color:var(--blue);font-size:.9rem;font-weight:700;padding:10px 0;white-space:nowrap}.department-nav-link:hover{color:var(--teal)}
+.nav-dropdown{position:relative}.dropdown-caret{font-size:.75rem;margin-left:3px}.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:175px;background:#fff;border:1px solid var(--border);border-radius:7px;box-shadow:var(--shadow);padding:8px;z-index:1100}.dropdown-menu a{display:block;padding:10px 12px;border-radius:4px;font-size:.82rem!important;white-space:nowrap}.dropdown-menu a:hover{background:var(--surface)}.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.event-card img{height:190px}.event-type{display:inline-block;color:var(--teal);font-size:.72rem;letter-spacing:1px;font-weight:800;text-transform:uppercase;margin-bottom:8px}.alumni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.alumni-card{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-align:center}.alumni-card img{height:190px;width:100%;object-fit:cover}.alumni-card div{padding:15px}.alumni-card h3{font-size:.95rem}.alumni-card p{font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){.institution-inner{flex-wrap:nowrap}.lab-logo-link{max-width:200px}.lab-wordmark{width:90px;height:65px;max-height:65px;object-fit:contain}.department-nav-link{font-size:.82rem}.nav-dropdown{width:100%}.dropdown-menu{position:static;box-shadow:none;border:0;border-left:2px solid var(--border);border-radius:0;margin:4px 0 8px 8px;padding:4px 8px}.nav-dropdown:hover .dropdown-menu{display:block}.alumni-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Homepage scroll reveal: subtle slide-in animations */
+.reveal-ready [data-reveal]{opacity:0;transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal-ready [data-reveal="up"]{transform:translate3d(0,42px,0)}
+.reveal-ready [data-reveal="left"]{transform:translate3d(-48px,0,0)}
+.reveal-ready [data-reveal="right"]{transform:translate3d(48px,0,0)}
+.reveal-ready [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none;will-change:auto}}
+
+
+/* Laboratory overview photo strip */
+.overview-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.overview-photo{margin:0;overflow:hidden;border-radius:var(--radius);border:1px solid var(--border);background:#fff;box-shadow:var(--shadow)}
+.overview-photo img{width:100%;height:165px;object-fit:cover;transition:transform .5s ease}
+.overview-photo:hover img{transform:scale(1.045)}
+.overview-photo figcaption{padding:11px 13px;color:var(--navy);font-size:.82rem;font-weight:700}
+@media(max-width:760px){.overview-gallery{grid-template-columns:repeat(2,1fr)}.overview-photo img{height:140px}}
+@media(max-width:420px){.overview-gallery{gap:10px}.overview-photo img{height:115px}}
+
+/* Scroll reveals replay every time an element re-enters the viewport */
+.reveal-ready [data-reveal]{opacity:0;transition:opacity .78s ease,transform .78s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.reveal-ready [data-reveal="up"]{transform:translate3d(0,38px,0)}
+.reveal-ready [data-reveal="left"]{transform:translate3d(-44px,0,0)}
+.reveal-ready [data-reveal="right"]{transform:translate3d(44px,0,0)}
+.reveal-ready [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none;will-change:auto}}
+
+
+/* Updated SIMBIOTS footer */
+.footer-grid-updated{grid-template-columns:1.55fr 0.8fr 0.9fr 1.05fr;gap:30px}
+.footer-about p{max-width:390px;margin:0 0 12px;line-height:1.75}
+.footer-institution{color:#e1ebf3;font-weight:700}
+.footer-department-link{display:inline-block;margin-top:5px;color:#9bdde0;font-size:.82rem;font-weight:700}
+.footer-contact p{margin:0 0 13px;line-height:1.65}
+.footer-contact-label{display:block;color:#e1ebf3;font-size:.74rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
+.footer-contact a:hover,.footer-links a:hover,.footer-department-link:hover{color:#fff;text-decoration:underline}
+
+/* CSS-only seamless infinite carousels */
+.highlights-wrap,.lab-marquee{width:100%;overflow:hidden;position:relative}
+.highlights-wrap{padding:0 54px}
+.highlight-track,.lab-marquee-track{display:flex;width:max-content;max-width:none;overflow:visible;gap:0;padding:4px 0 18px;will-change:transform;animation:carousel-scroll 34s linear infinite}
+.carousel-group{display:flex;flex:0 0 auto;gap:22px;padding-right:22px}
+.highlight-card{position:relative;flex:0 0 clamp(260px, calc((100vw - 180px)/3), 390px);width:clamp(260px, calc((100vw - 180px)/3), 390px);min-height:270px;border-radius:18px;overflow:hidden;background:#dfe7ed}
+.highlight-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(75%)}
+.highlight-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.88) 58%,rgba(255,255,255,.94))}
+.highlight-content{position:relative;z-index:1;min-height:270px;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.highlight-tag{font-size:.7rem;font-weight:800;color:var(--blue);background:#fff;padding:5px 9px;border-radius:3px;margin-bottom:14px}
+.highlight-content h3{font-size:1.1rem;color:#101820;margin-bottom:14px}
+.highlight-content p{font-size:.78rem;color:#273746;margin-top:auto}
+.carousel-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;z-index:3}
+.carousel-btn{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--navy);font-size:1.35rem;cursor:pointer;box-shadow:var(--shadow);pointer-events:auto}
+.carousel-btn:hover{background:var(--navy);color:#fff}
+.lab-overview-section{overflow:hidden}
+.lab-marquee{margin-top:8px}
+.lab-marquee-track{animation-duration:42s}
+.lab-slide{flex:0 0 clamp(260px,29vw,370px);width:clamp(260px,29vw,370px);height:245px;margin:0;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+.lab-slide img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;filter:none}
+@keyframes carousel-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.highlights-wrap:hover .highlight-track,.highlights-wrap:focus-within .highlight-track,
+.lab-marquee:hover .lab-marquee-track,.lab-marquee:focus-within .lab-marquee-track{animation-play-state:paused}
+/* Larger, clearer primary navigation/dashboard menu */
+.site-nav .navbar{min-height:86px;gap:24px}
+.department-nav-link{font-size:.95rem;font-weight:800;padding:12px 15px;white-space:nowrap}
+.nav-links{gap:17px}
+.nav-links a{font-size:.86rem;font-weight:700;padding:10px 2px}
+.nav-links .apply-link{padding:12px 16px}
+.nav-dropdown .dropdown-menu a{font-size:.84rem;padding:10px 14px}
+@media(max-width:1100px){.nav-links{gap:11px}.nav-links a{font-size:.78rem}}
+@media(max-width:760px){.site-nav .navbar{min-height:72px}.nav-links{gap:10px}.nav-links a{font-size:.92rem;padding:8px 0}.lab-slide{flex-basis:78vw;height:205px}}
+@media(max-width:600px){.lab-slide{flex-basis:78vw;height:205px}}
+
+
+}
+
+@media(max-width:760px){
+  .highlights-wrap{padding:0 42px}
+  .carousel-btn{width:36px;height:36px;flex-basis:36px}
+  .highlight-card{flex-basis:82vw;width:82vw}
+  .lab-slide{flex-basis:78vw;width:78vw;height:205px}
+}
+
+@media(prefers-reduced-motion:reduce){.highlight-track,.lab-marquee-track{animation-duration:120s}}
+
+/* Content loaded from the Google Sheet: hidden for a moment so sample text never flashes */
+[data-sheet]{transition:opacity .3s ease}
+.sheet-pending [data-sheet]{opacity:0}
+
+
+/* Requested refinements */
+.scholar-profile-link{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 13px;border:1px solid #d5e2ee;border-radius:8px;background:#fff;color:#174ea6;font-size:.88rem;font-weight:800;box-shadow:0 3px 12px rgba(20,55,90,.08);width:max-content;max-width:100%;transition:transform .2s ease,box-shadow .2s ease}
+.scholar-profile-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,55,90,.14)}
+.scholar-profile-link img{width:25px;height:25px;object-fit:contain}
+.scholar-arrow{font-size:1rem;margin-left:2px}
+.collaborators-grid a{color:inherit;text-decoration:none;display:block}
+.collaborators-grid .alumni-card{transition:transform .2s ease,box-shadow .2s ease}
+.collaborators-grid .alumni-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.publication-item{display:flex;align-items:flex-start;gap:18px}
+.publication-item .publication-thumb{width:132px;height:92px;flex:0 0 132px;object-fit:cover;border-radius:7px;border:1px solid var(--border)}
+.publication-item .publication-copy{min-width:0;flex:1}
+@media(max-width:520px){.publication-item{gap:12px}.publication-item .publication-thumb{width:92px;height:76px;flex-basis:92px}}
+/* Slightly larger desktop navigation for easier scanning */
+@media(min-width:761px){.nav-links a{font-size:.94rem}.nav-links{gap:13px}}
+@media(min-width:761px) and (max-width:1100px){.nav-links a{font-size:.84rem}}
+
+
+/* ===== Academic redesign: crisp edges and editorial layouts ===== */
+:root{--radius:0px}
+.card,.quick-grid,.quick-item,.stat,.profile-img,.highlight-card,.lab-slide img,
+.publication-year,.publication-item,.alumni-card,.scholar-profile-link,.btn,
+.professor-portrait,.professor-nameplate,.gallery-photo,.event-card img{border-radius:0!important}
+.card:hover{transform:none;box-shadow:0 8px 24px rgba(16,43,70,.09)}
+/* Homepage: research highlight captions sit at the foot of each image */
+.highlight-card{min-height:300px;background:#172c3d}
+.highlight-card img{filter:none}
+.highlight-card:after{inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
+.highlight-content{min-height:300px;justify-content:flex-end;align-items:flex-start;text-align:left;padding:24px}
+.highlight-tag{display:none}
+.highlight-content h3{color:#fff;font-size:1.12rem;margin:0;max-width:95%}
+.highlight-content p{display:none}
+.lab-slide{border-radius:0!important}
+.lab-slide img{border-radius:0!important}
+.lab-overview-section .heading{margin-bottom:26px}
+/* About professor: banner and profile editorial layout */
+.professor-banner{position:relative;min-height:430px;overflow:hidden;background:#e9ece8 url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85') center/cover}
+.professor-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,248,243,.96) 0%,rgba(248,248,243,.83) 48%,rgba(248,248,243,.12) 100%)}
+.professor-banner-content{position:relative;min-height:430px;display:flex;align-items:center}
+.professor-banner-copy{position:relative;z-index:2;width:55%;padding:55px 0}
+.professor-kicker,.section-kicker{font-size:.72rem;font-weight:800;letter-spacing:2px;color:#397a35;margin-bottom:12px}
+.professor-banner-copy h1{font-family:Georgia,serif;font-size:clamp(2.8rem,5vw,4.4rem);color:#07502c;line-height:1.08}
+.professor-rule{display:block;width:190px;height:3px;background:#07502c;margin:17px 0 12px}
+.professor-banner-copy h2{font-size:1.55rem;color:#111;margin-bottom:12px}
+.professor-banner-copy>p:not(.professor-kicker){font-size:1.02rem;color:#222;line-height:1.7}
+.professor-contact{margin-top:22px}.professor-contact a{font-weight:700;color:#07502c;border-bottom:1px solid #07502c;padding-bottom:4px}
+.professor-banner-photo{position:absolute;right:6%;bottom:0;width:34%;height:100%;object-fit:cover;object-position:center top;mix-blend-mode:multiply;opacity:.98}
+.professor-profile-section{padding-top:58px}
+.professor-profile-grid{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:48px;align-items:start}
+.professor-portrait{width:100%;height:360px;object-fit:cover}
+.professor-nameplate{background:#f3f5f2;padding:17px 20px}
+.professor-nameplate h3{color:#276b2b}.professor-nameplate p{color:var(--muted);font-size:.88rem}
+.scholar-profile-link{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 15px;border:1px solid #d9e2d8;color:#1d5e2d;font-weight:700}
+.scholar-profile-link img{width:22px;height:22px}.scholar-profile-link span:last-child{margin-left:auto}
+.professor-biography h2{font-size:2rem;margin-bottom:15px;color:#245f2b}
+.professor-bio-copy{font-size:1.02rem;line-height:1.85;color:#28333c;text-align:justify;margin-bottom:38px}
+.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.profile-details h3{font-size:1.2rem;margin-bottom:18px}
+.profile-details .timeline{border-left:2px solid #dce6dc;padding-left:20px}
+.profile-details .timeline-item{padding-bottom:18px}
+.profile-details .timeline-item h4{font-size:.96rem}
+.profile-details .timeline-item p{font-size:.86rem;color:var(--muted)}
+/* People dropdown: hover and keyboard focus */
+.people-dropdown{position:relative}
+.people-dropdown .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:185px;background:#fff;border:1px solid var(--border);box-shadow:0 12px 25px rgba(0,0,0,.12);padding:8px 0;z-index:1200}
+.people-dropdown:hover .dropdown-menu,.people-dropdown:focus-within .dropdown-menu{display:block}
+.people-dropdown .dropdown-menu a{display:block;padding:10px 16px;white-space:nowrap}
+.people-section{padding:28px 0 48px;border-bottom:1px solid var(--border);scroll-margin-top:100px}
+.people-section:last-child{border-bottom:0}
+.people-section-heading{margin-bottom:22px}
+.people-section-heading h2{font-size:1.8rem}
+.people-editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.people-editorial-grid .card,.people-editorial-grid .alumni-card{border:0;border-bottom:1px solid var(--border);background:#fff}
+.people-editorial-grid .card img,.people-editorial-grid .alumni-card img{width:100%;height:230px;object-fit:cover}
+.people-editorial-grid .card-body,.people-editorial-grid .alumni-card>div{padding:15px 0 18px}
+.people-editorial-grid .card h3,.people-editorial-grid .alumni-card h3{font-size:1.1rem}
+.people-editorial-grid .alumni-card{display:block}
+.people-editorial-grid .alumni-card>div{padding:15px 0}
+.collaborators-grid>a{display:block;color:inherit;transition:opacity .2s}
+.collaborators-grid>a:hover{opacity:.78}
+.collaborators-grid .alumni-card{height:100%}
+/* Research and news: image-led rows like the reference */
+#researchGrid,#newsGrid{display:flex;flex-direction:column;gap:28px}
+#researchGrid>.card,#newsGrid>.card{display:grid;grid-template-columns:minmax(260px,36%) 1fr;gap:28px;align-items:center;border:0;border-bottom:1px solid var(--border);padding:0 0 28px;background:transparent}
+#researchGrid>.card>img,#newsGrid>.card>img{width:100%;height:245px;object-fit:cover}
+#researchGrid .card-body,#newsGrid .card-body{padding:12px 0}
+#researchGrid .card h3,#newsGrid .card h3{font-family:Georgia,serif;font-size:1.55rem;text-decoration:underline;text-underline-offset:4px;color:#111}
+#researchGrid .card p,#newsGrid .card p{margin-top:12px;max-width:760px}
+/* Publications: clean paper rows, left thumbnail and full-width text */
+.publication-year{border:0;border-bottom:1px solid var(--border);margin:0;background:#fff}
+.year-toggle{width:100%;display:flex;justify-content:space-between;padding:15px 0;background:#fff;border:0;color:var(--navy);font-weight:800;font-size:1.1rem;cursor:pointer}
+.publication-list{padding:0 0 10px}
+.publication-item{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:20px 0;border-top:1px solid #e5e8eb;background:#fff}
+.publication-thumb{width:100%;height:145px;object-fit:contain;background:#fafafa}
+.publication-copy h4{font-size:1.12rem;color:#102b46;margin-bottom:8px}
+.publication-copy p{color:#39434d;margin-bottom:8px}
+.publication-copy a{color:#173e72;font-weight:700}
+/* Gallery: occasions as headings followed by horizontal image strips */
+.gallery-occasions{display:block}
+.gallery-occasion{margin:0 0 54px}
+.gallery-occasion h2{font-family:Georgia,serif;font-size:1.65rem;color:#172d45;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.gallery-photo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery-photo{margin:0;overflow:hidden}
+.gallery-photo img{width:100%;height:210px;object-fit:cover;transition:transform .35s}
+.gallery-photo:hover img{transform:scale(1.025)}
+.gallery-photo figcaption{font-size:.82rem;padding:8px 0;color:var(--muted)}
+/* Events, conferences, talks and workshops all use square-edged image cards */
+.event-card,.event-card img,.card img{border-radius:0!important}
+.event-card{border:1px solid var(--border)}
+.event-card .card-body{padding:20px}
+@media(max-width:800px){
+ .professor-banner-content{min-height:390px}.professor-banner-copy{width:70%;padding:40px 0}.professor-banner-photo{right:-8%;width:42%;opacity:.45}
+ .professor-profile-grid{grid-template-columns:1fr;gap:28px}.professor-portrait-column{max-width:340px}.profile-details{grid-template-columns:1fr}
+ .people-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery-photo-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #researchGrid>.card,#newsGrid>.card{grid-template-columns:1fr;gap:12px}
+ #researchGrid>.card>img,#newsGrid>.card>img{height:230px}
+}
+@media(max-width:520px){
+ .professor-banner-copy{width:100%;padding:35px 0}.professor-banner-photo{display:none}
+ .people-editorial-grid{grid-template-columns:1fr}
+ .gallery-photo-row{grid-template-columns:1fr 1fr;gap:9px}
+ .gallery-photo img{height:150px}
+ .publication-item{grid-template-columns:1fr;gap:12px}
+ .publication-thumb{height:180px}
+}
+
+/* Requested clean profile layout and image/title-only links */
+.card-image-link{display:block;overflow:hidden}
+.card-image-link img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .25s ease}
+.card-image-link:hover img{transform:scale(1.025)}
+.publication-title-link{color:inherit;text-decoration:none}
+.publication-title-link:hover{text-decoration:underline;text-underline-offset:3px}
+.professor-profile-grid{grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:44px;align-items:start}
+.professor-portrait-column{width:100%}
+.professor-portrait{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}
+.professor-biography h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 0 8px;color:#183f2a}
+.professor-designation{margin:0 0 22px;color:var(--muted);font-weight:600}
+.professor-bio-copy{margin:0 0 30px;text-align:left}
+.profile-details-text h2{font-size:1.35rem;margin:26px 0 12px;color:#183f2a}
+.plain-profile-list{display:block}
+.plain-profile-item{padding:0;margin:0 0 12px;border:0;background:none;box-shadow:none}
+.plain-profile-item p{margin:0;line-height:1.7;color:var(--text,#28333c)}
+.plain-profile-item strong{font-weight:700}
+@media(max-width:760px){.professor-profile-grid{grid-template-columns:1fr;gap:28px}.professor-portrait-column{max-width:340px}.professor-portrait{max-height:420px}}
+
+/* Plain text lists requested for professor details and courses */
+.professor-profile-section [data-reveal], .about-page [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+.profile-details-text{margin-top:22px}
+.profile-details-text h2{font-size:1.15rem;font-weight:700;margin:22px 0 10px}
+.plain-profile-list p,.plain-courses-list p{font-size:1rem;font-weight:400;line-height:1.65;margin:0 0 13px;color:var(--text,#263746)}
+.plain-profile-list p strong,.plain-courses-list p strong{font-weight:700}
+.scholar-profile-link span:last-child{display:none}
+.event-card-link{display:block;color:inherit;text-decoration:none}
+.event-card-link .event-card{height:100%}
+.event-card-link:hover .event-card{opacity:.92}
+.plain-courses-list{display:block;padding:0;border:0;background:transparent;box-shadow:none}
+#highlightTrack{width:100%;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;animation:none!important;scrollbar-width:none}
+#highlightTrack::-webkit-scrollbar{display:none}
+#highlightTrack .carousel-group{flex:0 0 auto}
+#highlightTrack .carousel-group[aria-hidden="true"]{display:none}
+.department-nav-link{font-size:1.12rem!important;padding:14px 18px!important}
+.nav-links a{font-size:.96rem!important}
+.nav-links .apply-link{font-size:1rem!important}
+.people-page .section-kicker{display:none!important}
+
+/* Latest refinements: event year typography and neutral professor headings */
+.event-year{display:block;color:#111;font-family:inherit;font-size:1.35rem;font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 10px}
+.about-page .professor-biography h1,.about-page .profile-details-text h2{color:#111!important}
+
+/* Research highlights: seamless looping track with working manual controls */
+#highlightTrack{display:flex;width:max-content;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;animation:none!important;scrollbar-width:none}
+#highlightTrack::-webkit-scrollbar{display:none}
+#highlightTrack .carousel-group{display:flex;flex:0 0 auto}
+#highlightTrack .carousel-group[aria-hidden="true"]{display:flex!important}
+
+
+/* Latest refinements: publications, professor profile and compact header */
+.publication-copy h4,
+.publication-copy h4 a,
+.publication-copy .publication-title-link,
+.publication-copy a.publication-title-link { color: #111 !important; }
+.scholar-profile-link { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; text-transform: lowercase; color: #174ea6; }
+.scholar-profile-link span { white-space: nowrap; }
+
+/* Compact institutional identity: slightly smaller and raised */
+.institution-header { padding: 8px 0; }
+.institution-inner { align-items: center; }
+.institution-logo { width: 56px; height: 56px; }
+.institution-text { transform: translateY(-3px); }
+.institution-name { font-size: 1.08rem; letter-spacing: 1.1px; }
+.department-name { font-size: .74rem; line-height: 1.35; }
+.lab-logo-link { transform: translateY(-3px); max-width: 285px; }
+.lab-wordmark { max-height: 42px; }
+
+/* Larger dashboard text in a tighter navigation bar */
+.site-nav .navbar { min-height: 62px; gap: 12px; }
+.nav-links { gap: 9px; }
+.nav-links a { font-size: .94rem !important; padding: 7px 1px; }
+.nav-links .apply-link { font-size: .94rem !important; padding: 9px 11px; }
+.department-nav-link { font-size: 1.02rem !important; padding: 8px 8px !important; }
+
+/* Research Highlights: seamless infinite carousel, no arrows */
+.highlights-wrap { padding: 0; overflow: hidden; }
+#highlightTrack { display: flex; width: max-content; max-width: none; overflow: visible; gap: 0; padding: 4px 0 18px; scroll-snap-type: none; scroll-behavior: auto; animation: carousel-scroll 34s linear infinite !important; will-change: transform; }
+#highlightTrack .carousel-group { display: flex; flex: 0 0 auto; }
+#highlightTrack .carousel-group[aria-hidden="true"] { display: flex !important; }
+.highlights-wrap:hover #highlightTrack,
+.highlights-wrap:focus-within #highlightTrack { animation-play-state: paused !important; }
+
+@media (max-width: 760px) {
+  .institution-header { padding: 7px 0; }
+  .institution-logo { width: 45px; height: 45px; }
+  .institution-name { font-size: .94rem; }
+  .department-name { font-size: .61rem; }
+  .lab-logo-link { max-width: 145px; }
+  .lab-wordmark { max-height: 31px; }
+  .site-nav .navbar { min-height: 58px; }
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: .94rem !important; }
+  .department-nav-link { font-size: .84rem !important; padding: 7px 0 !important; }
+}
+
+/* ABOUT PAGE - BLACK TEXT */
+.about-page,
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4,
+.about-page p,
+.about-page span,
+.about-page li,
+.about-page strong,
+.about-page a {
+    color: #000000 !important;
+}
+
+
+/* DASHBOARD / NAVIGATION - BLACK TEXT */
+
+.site-nav .department-nav-link,
+.site-nav .nav-links a,
+.site-nav .nav-dropdown .dropdown-menu a {
+    color: #000000 !important;
+}
+
+.site-nav .nav-links a:hover,
+.site-nav .nav-links a.active {
+    color: #000000 !important;
+}
+
+/* Keep Apply Now button text white */
+.site-nav .nav-links .apply-link {
+    color: #ffffff !important;
+}
+
+
+
+/* GALLERY PAGE - CENTRE HEADINGS */
+
+.gallery-page .heading {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gallery-page .gallery-occasion h2 {
+    text-align: center;
+}
+
+
+/* PEOPLE PAGE - CENTRE HEADINGS */
+
+/* Main People heading and subtitle */
+.people-page .heading {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Collaborators, Team and Alumni headings */
+.people-page .people-section-heading {
+    text-align: center;
+}
+
+
+/* FORCE BIGGER DESKTOP LOGO */
+@media (min-width: 761px) {
+    .lab-logo-link {
+        width: 200px !important;
+        max-width: 200px !important;
+        flex-shrink: 0;
+    }
+
+    .lab-wordmark {
+        width: 180px !important;
+        height: 120px !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain;
+    }
+}
+
+/* =========================================================================
+   REQUESTED LAYOUT & TYPOGRAPHY UPDATES
+   - Original Font Pairing: Source Serif 4 + Inter + Manrope
+   - Larger Inner Content Font Sizes
+   - Section Heading Subtitle Descriptions Removed
+   - Equal-Sized IIT Madras & SIMBIOTS Logos
+   ========================================================================= */
+
+.heading p {
+  display: none !important;
+}
+.heading {
+  margin-bottom: 28px !important;
+}
+
+body {
+  font-size: 1.08rem !important;
+  line-height: 1.75 !important;
+}
+.card p,
+.plain-profile-list p,
+.plain-courses-list p,
+.professor-bio-copy,
+.publication-copy p,
+.content-panel p,
+.content-row p,
+.location-details p,
+.timeline-item p,
+.alumni-card p,
+.gallery-photo figcaption,
+.contact-grid p {
+  font-size: 1.06rem !important;
+  line-height: 1.75 !important;
+}
+.card h3 {
+  font-size: 1.24rem !important;
+}
+#researchGrid .card h3,
+#newsGrid .card h3 {
+  font-size: 1.7rem !important;
+}
+.publication-copy h4,
+.publication-copy h4 a,
+.publication-copy .publication-title-link {
+  font-size: 1.22rem !important;
+  line-height: 1.48 !important;
+}
+.profile-details-text h2 {
+  font-size: 1.35rem !important;
+}
+.people-editorial-grid .card h3,
+.people-editorial-grid .alumni-card h3 {
+  font-size: 1.22rem !important;
+}
+.hero p {
+  font-size: 1.18rem !important;
+}
+.publication-tools input,
+.publication-tools select,
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  font-size: 1.02rem !important;
+}
+
+/* Equal-Sized IIT Madras & SIMBIOTS Symbols */
+.institution-header {
+  padding: 12px 0 !important;
+}
+.institution-header a.active,
+.institution-header a[aria-label="Go to home page"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+.institution-logo {
+  width: 112px !important;
+  height: 112px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+.institution-text {
+  transform: none !important;
+}
+.institution-name {
+  font-size: 1.32rem !important;
+  letter-spacing: 1.4px !important;
+}
+.department-name {
+  font-size: 0.86rem !important;
+  line-height: 1.42 !important;
+}
+@media (min-width: 761px) {
+  .lab-logo-link {
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+  .lab-wordmark {
+    width: 112px !important;
+    height: 112px !important;
+    max-width: 112px !important;
+    max-height: 112px !important;
+    object-fit: contain !important;
+  }
+}
+@media (max-width: 760px) {
+  .institution-header a.active,
+  .institution-header a[aria-label="Go to home page"] {
+    gap: 10px !important;
+  }
+  .institution-logo {
+    width: 68px !important;
+    height: 68px !important;
+  }
+  .lab-wordmark {
+    width: 68px !important;
+    height: 68px !important;
+    max-width: 68px !important;
+    max-height: 68px !important;
+  }
+  .institution-name {
+    font-size: 1.02rem !important;
+  }
+  .department-name {
+    font-size: 0.68rem !important;
+  }
+}
+
+
+/* =========================================================================
+   CUSTOM PALETTE OVERRIDE:
+   #20234D – Hero
+   #424B83 – Navigation
+   #7488B9 – Buttons
+   #D1B77E – Highlights
+   #E9E8E1 – Sections
+   #F8F8F5 – Background
+   #30313A – Typography
+   ========================================================================= */
+:root {
+  --navy: #20234D;
+  --blue: #7488B9;
+  --teal: #424B83;
+  --ink: #30313A;
+  --muted: #555866;
+  --surface: #E9E8E1;
+  --border: #DCDAD0;
+  --white: #FFFFFF;
+}
+
+html, body {
+  background-color: #F8F8F5 !important;
+  color: #30313A !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #20234D !important;
+}
+
+/* Header */
+.institution-header {
+  background-color: #F8F8F5 !important;
+  border-bottom: 1px solid #DCDAD0 !important;
+}
+.institution-name {
+  color: #20234D !important;
+}
+.department-name {
+  color: #30313A !important;
+}
+
+/* Navigation (#424B83) */
+.site-nav {
+  background-color: #424B83 !important;
+  border-bottom: 3px solid #D1B77E !important;
+}
+.nav-links {
+  background-color: #424B83 !important;
+}
+.site-nav .department-nav-link,
+.site-nav .nav-links a,
+.menu-toggle {
+  color: #FFFFFF !important;
+}
+.site-nav .nav-links a:hover,
+.site-nav .nav-links a.active {
+  color: #D1B77E !important;
+  border-bottom: 2px solid #D1B77E !important;
+}
+.nav-dropdown .dropdown-menu,
+.people-dropdown .dropdown-menu {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCDAD0 !important;
+}
+.site-nav .nav-dropdown .dropdown-menu a,
+.site-nav .people-dropdown .dropdown-menu a {
+  color: #30313A !important;
+}
+.nav-dropdown .dropdown-menu a:hover,
+.people-dropdown .dropdown-menu a:hover {
+  background-color: #E9E8E1 !important;
+  color: #20234D !important;
+}
+.site-nav .nav-links .apply-link {
+  background-color: #7488B9 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #7488B9 !important;
+}
+.site-nav .nav-links .apply-link:hover {
+  background-color: #D1B77E !important;
+  color: #20234D !important;
+  border-color: #D1B77E !important;
+}
+
+/* Hero (#20234D) */
+.hero {
+  background: linear-gradient(90deg, rgba(32, 35, 77, 0.96), rgba(32, 35, 77, 0.80), rgba(32, 35, 77, 0.42)),
+              url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85') center/cover !important;
+  border-bottom: 3px solid #D1B77E !important;
+}
+.hero h1 {
+  color: #FFFFFF !important;
+}
+.hero p {
+  color: #E9E8E1 !important;
+}
+
+/* Background (#F8F8F5) & Sections (#E9E8E1) */
+.section {
+  background-color: #F8F8F5 !important;
+}
+.section-alt {
+  background-color: #E9E8E1 !important;
+}
+
+.event-year, .eyebrow, .event-type, .year {
+  color: #9E8246 !important;
+}
+.gallery-occasion h2,
+.people-section {
+  border-bottom-color: #D1B77E !important;
+}
+
+/* Cards, Panels & Typography (#30313A) */
+.card, .alumni-card, .event-card, .content-panel, .location-details, .contact-form,
+.publication-year, .year-toggle, .publication-item, .scholar-profile-link,
+.quick-grid, .stat {
+  background-color: #FFFFFF !important;
+  border-color: #DCDAD0 !important;
+}
+.card:hover {
+  border-color: #D1B77E !important;
+  box-shadow: 0 10px 26px rgba(32, 35, 77, 0.08) !important;
+}
+.people-editorial-grid .card,
+.people-editorial-grid .alumni-card {
+  background-color: #FFFFFF !important;
+  border-bottom: 2px solid #D1B77E !important;
+  padding: 14px !important;
+}
+.about-page, .about-page h1, .about-page h2, .about-page h3, .about-page h4,
+.about-page p, .about-page span, .about-page li, .about-page strong, .about-page a {
+  color: #30313A !important;
+}
+.about-page h1, .about-page h2 {
+  color: #20234D !important;
+}
+.publication-copy h4, .publication-copy h4 a, .publication-copy .publication-title-link,
+#researchGrid .card h3, #newsGrid .card h3 {
+  color: #20234D !important;
+}
+.publication-copy p, .card p, .plain-profile-list p, .plain-courses-list p, .professor-bio-copy {
+  color: #30313A !important;
+}
+
+/* Buttons (#7488B9) */
+.btn-primary {
+  background-color: #7488B9 !important;
+  color: #FFFFFF !important;
+  border-color: #7488B9 !important;
+}
+.btn-primary:hover {
+  background-color: #20234D !important;
+  color: #FFFFFF !important;
+  border-color: #20234D !important;
+}
+.read-link, .publication-copy a {
+  color: #424B83 !important;
+  border-bottom: 1.5px solid #D1B77E !important;
+}
+.scholar-profile-link {
+  color: #20234D !important;
+  border: 1.5px solid #D1B77E !important;
+}
+.publication-tools input, .publication-tools select,
+.contact-form input, .contact-form textarea, .contact-form select {
+  background-color: #FFFFFF !important;
+  border-color: #DCDAD0 !important;
+  color: #30313A !important;
+}
+.publication-tools input:focus, .publication-tools select:focus,
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus {
+  outline: none !important;
+  border-color: #7488B9 !important;
+}
+.publication-thumb {
+  background-color: #E9E8E1 !important;
+}
+
+/* CTA & Footer */
+.cta {
+  background-color: #20234D !important;
+  color: #F8F8F5 !important;
+}
+.cta h2 {
+  color: #FFFFFF !important;
+}
+.cta p {
+  color: #E9E8E1 !important;
+}
+footer, .site-footer {
+  background-color: #20234D !important;
+  color: #E9E8E1 !important;
+  border-top: 3px solid #D1B77E !important;
+}
+footer h3, .site-footer h3 {
+  color: #FFFFFF !important;
+}
+footer p, footer a, .site-footer p {
+  color: #E9E8E1 !important;
+}
+.footer-institution, .footer-contact-label {
+  color: #FFFFFF !important;
+}
+.footer-department-link {
+  color: #D1B77E !important;
+}
+.copyright {
+  border-top-color: rgba(209, 183, 126, 0.25) !important;
+  color: #D1B77E !important;
+}
+
+
+/* =========================================================================
+   SINGLE-FONT OVERRIDE: MANROPE ACROSS ENTIRE WEBSITE
+   (Matches the "IIT MADRAS" institution header font in your screenshot)
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+html, body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, strong, em, figcaption, label,
+button, input, select, textarea,
+.institution-name, .department-name,
+.nav-links a, .department-nav-link, .dropdown-menu a,
+.hero h1, .hero p,
+.heading h1, .heading h2,
+.card h3, .card p,
+#researchGrid .card h3, #newsGrid .card h3,
+.publication-copy h4, .publication-copy h4 a, .publication-copy .publication-title-link, .publication-copy p,
+.professor-banner-copy h1, .professor-biography h1, .profile-details-text h2,
+.plain-profile-list p, .plain-courses-list p,
+.gallery-occasion h2, .year-toggle,
+footer, .site-footer, footer h3, footer p, footer a {
+  font-family: 'Manrope', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading h1, .heading h2,
+#researchGrid .card h3, #newsGrid .card h3,
+.gallery-occasion h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.institution-name {
+  font-weight: 800 !important;
+}
+
+
+/* Proportional Homepage Hero Title Size */
+.hero h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem) !important;
+  letter-spacing: -1px !important;
+}
+
+
+/* Alumni-only extended details: scoped to #alumniGrid so Team and
+   Collaborators keep their existing card appearance. */
+#alumniGrid .alumni-details {
+  padding: 15px 0 18px;
+}
+#alumniGrid .alumni-details .alumni-role {
+  color: #424B83;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+#alumniGrid .alumni-details .alumni-meta {
+  color: #30313A;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+#alumniGrid .alumni-details img.alumni-workplace-logo {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 150px;
+  max-height: 42px;
+  object-fit: contain !important;
+  margin: 10px 0 6px;
+}
+#alumniGrid .alumni-details .alumni-links {
+  margin: 10px 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+#alumniGrid .alumni-details .alumni-links a {
+  color: #20234D;
+  text-decoration: underline;
+  text-decoration-color: #D1B77E;
+  text-underline-offset: 3px;
+}
+#alumniGrid .alumni-details .alumni-links a:hover {
+  color: #7488B9;
+}
+
+
+/* 1. HOMEPAGE HERO: Centered Title + Sheet-Editable Subheading Section Below */
+.hero .container {
+  display: flex !important;
+  justify-content: center !important;
+}
+.hero-content.hero-centered {
+  max-width: 900px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  padding: 96px 16px !important;
+}
+.hero-content.hero-centered h1 {
+  text-align: center !important;
+  margin: 0 auto 20px !important;
+}
+.hero-subtitle {
+  display: inline-block;
+  margin: 10px auto 0 !important;
+  padding: 12px 26px;
+  font-size: clamp(1rem, 1.8vw, 1.24rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: #F8F8F5 !important;
+  background: rgba(32, 35, 77, 0.55);
+  border-top: 2px solid #D1B77E;
+  border-bottom: 1px solid rgba(209, 183, 126, 0.45);
+  letter-spacing: 0.02em;
+}
+
+/* 2. PUBLICATIONS PAGE: Larger Visuals + Smooth Hover Zoom (Keep List Layout) */
+.publication-item {
+  grid-template-columns: 290px 1fr !important;
+  gap: 28px !important;
+  padding: 24px 0 !important;
+  align-items: center !important;
+}
+.publication-item .publication-thumb {
+  width: 290px !important;
+  height: 205px !important;
+  flex: 0 0 290px !important;
+  object-fit: contain !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCDAD0 !important;
+  border-radius: 6px !important;
+  padding: 6px !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
+  cursor: zoom-in;
+  position: relative;
+  z-index: 1;
+}
+.publication-item .publication-thumb:hover {
+  transform: scale(1.24) !important;
+  box-shadow: 0 16px 36px rgba(32, 35, 77, 0.22) !important;
+  z-index: 20;
+}
+@media (max-width: 760px) {
+  .publication-item {
+    grid-template-columns: 1fr !important;
+  }
+  .publication-item .publication-thumb {
+    width: 100% !important;
+    height: 220px !important;
+  }
+  .publication-item .publication-thumb:hover {
+    transform: scale(1.06) !important;
+  }
+}
+
+/* 3. RESEARCH & NEWS PAGES: SVCFD-Style Alternating Editorial Rows + Clickable Title */
+#researchGrid,
+#newsGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 32px !important;
+}
+#researchGrid .card,
+#newsGrid .card {
+  display: grid !important;
+  grid-template-columns: 44% 1fr !important;
+  gap: 32px !important;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCDAD0 !important;
+  border-radius: 10px !important;
+  padding: 22px !important;
+  box-shadow: 0 4px 16px rgba(32, 35, 77, 0.05) !important;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+#researchGrid .card:hover,
+#newsGrid .card:hover {
+  border-color: #D1B77E !important;
+  box-shadow: 0 10px 26px rgba(32, 35, 77, 0.11) !important;
+}
+#researchGrid .card:nth-child(even) .card-image-link,
+#newsGrid .card:nth-child(even) .card-image-link {
+  order: 2;
+}
+#researchGrid .card-image-link,
+#newsGrid .card-image-link {
+  display: block !important;
+  width: 100% !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid #E9E8E1 !important;
+}
+#researchGrid .card-image-link img,
+#newsGrid .card-image-link img {
+  width: 100% !important;
+  height: 270px !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.35s ease !important;
+}
+#researchGrid .card-image-link:hover img,
+#newsGrid .card-image-link:hover img {
+  transform: scale(1.04) !important;
+}
+#researchGrid .card-body,
+#newsGrid .card-body {
+  padding: 6px 8px !important;
+}
+#researchGrid .card-body h3,
+#newsGrid .card-body h3 {
+  font-size: 1.35rem !important;
+  line-height: 1.35 !important;
+  margin: 0 0 12px !important;
+}
+.editorial-title-link {
+  color: #20234D !important;
+  text-decoration: none !important;
+  border-bottom: 2px solid #D1B77E;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.editorial-title-link:hover {
+  color: #424B83 !important;
+  border-bottom-color: #20234D;
+}
+#researchGrid .card-body p,
+#newsGrid .card-body p {
+  font-size: 0.98rem !important;
+  line-height: 1.68 !important;
+  color: #30313A !important;
+  margin: 0 !important;
+}
+@media (max-width: 820px) {
+  #researchGrid .card,
+  #newsGrid .card {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #researchGrid .card:nth-child(even) .card-image-link,
+  #newsGrid .card:nth-child(even) .card-image-link {
+    order: 0;
+  }
+}
+
+/* 4. ABOUT PAGE: Ensure "Google Scholar Profile" Text + Icon Are Both Visible */
+.about-page .scholar-profile-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 12px 16px !important;
+  margin-top: 14px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #424B83 !important;
+  border-radius: 8px !important;
+  color: #20234D !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(32, 35, 77, 0.08) !important;
+}
+.about-page .scholar-profile-link:hover {
+  background: #20234D !important;
+  color: #FFFFFF !important;
+  border-color: #D1B77E !important;
+}
+.about-page .scholar-profile-link img {
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+}
+.about-page .scholar-profile-link span,
+.about-page .scholar-profile-link span:last-child {
+  display: inline-block !important;
+  margin-left: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 5. PEOPLE PAGE: Larger Portraits + PhD/MS Subheadings + Highlighted Profile Buttons */
+.team-subgroup {
+  margin-bottom: 42px;
+}
+.team-subgroup:last-child {
+  margin-bottom: 0;
+}
+.team-subheading {
+  font-size: 1.28rem !important;
+  font-weight: 700 !important;
+  color: #424B83 !important;
+  margin: 0 0 20px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px solid #D1B77E !important;
+  display: inline-block;
+}
+.people-editorial-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+}
+.people-editorial-grid .card img,
+.people-editorial-grid .alumni-card > img,
+.people-editorial-grid .alumni-card img.alumni-photo {
+  width: 100% !important;
+  height: 310px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+.people-editorial-grid .card-body,
+.people-editorial-grid .alumni-details {
+  padding: 18px 16px 20px !important;
+}
+.profile-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+#alumniGrid .profile-action-row {
+  justify-content: flex-start;
+}
+.profile-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  background-color: #20234D !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #20234D !important;
+  border-radius: 6px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.profile-pill-btn:hover {
+  background-color: #424B83 !important;
+  border-color: #D1B77E !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+.profile-pill-btn.secondary {
+  background-color: #F8F8F5 !important;
+  color: #20234D !important;
+  border-color: #7488B9 !important;
+}
+.profile-pill-btn.secondary:hover {
+  background-color: #D1B77E !important;
+  border-color: #20234D !important;
+  color: #20234D !important;
+}
+@media (max-width: 900px) {
+  .people-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 580px) {
+  .people-editorial-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* 7. GALLERY PAGE: 2 Images Per Row (Larger), Descriptions Below, Single Odd Photo Centered */
+.gallery-photo-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+  align-items: start !important;
+}
+.gallery-photo {
+  background: #FFFFFF !important;
+  border: 1px solid #DCDAD0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 14px rgba(32, 35, 77, 0.06) !important;
+  margin: 0 !important;
+}
+.gallery-photo img {
+  width: 100% !important;
+  height: 360px !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.35s ease !important;
+}
+.gallery-photo:hover img {
+  transform: scale(1.03) !important;
+}
+.gallery-photo figcaption {
+  padding: 14px 18px !important;
+  font-size: 0.94rem !important;
+  line-height: 1.5 !important;
+  color: #30313A !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E9E8E1 !important;
+  text-align: center !important;
+}
+/* Center a lone remaining photo (or single-photo occasion) in the middle */
+.gallery-photo-row.has-odd-last > .gallery-photo:last-child,
+.gallery-photo.gallery-photo-centered {
+  grid-column: 1 / -1 !important;
+  max-width: calc(50% - 14px) !important;
+  width: 100% !important;
+  justify-self: center !important;
+}
+@media (max-width: 760px) {
+  .gallery-photo-row {
+    grid-template-columns: 1fr !important;
+  }
+  .gallery-photo img {
+    height: 250px !important;
+  }
+  .gallery-photo-row.has-odd-last > .gallery-photo:last-child,
+  .gallery-photo.gallery-photo-centered {
+    max-width: 100% !important;
+  }
+}
+
+
+/* =========================================================================
+   RESEARCH HIGHLIGHTS (Exact Reference Card Look: Top Photo + Tag Pill + Gold-Bar Title + Subtitle)
+   ========================================================================= */
+.highlights-wrap {
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  width: 100% !important;
+}
+
+#highlightTrack {
+  display: flex !important;
+  width: max-content !important;
+  max-width: none !important;
+  overflow: visible !important;
+  gap: 0 !important;
+  padding: 8px 0 22px !important;
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+  animation: carousel-scroll 34s linear infinite !important;
+  will-change: transform !important;
+}
+
+#highlightTrack .carousel-group {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  gap: 22px !important;
+  padding-right: 22px !important;
+}
+
+#highlightTrack .carousel-group[aria-hidden="true"] {
+  display: flex !important;
+}
+
+.highlights-wrap:hover #highlightTrack,
+.highlights-wrap:focus-within #highlightTrack {
+  animation-play-state: paused !important;
+}
+
+.highlight-card {
+  position: relative !important;
+  flex: 0 0 clamp(275px, calc((100vw - 180px)/3), 385px) !important;
+  width: clamp(275px, calc((100vw - 180px)/3), 385px) !important;
+  min-height: 315px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCDAD0 !important;
+  border-top: 3px solid #D1B77E !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(32, 35, 77, 0.06) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: #424B83 !important;
+  border-top-color: #D1B77E !important;
+  box-shadow: 0 12px 26px rgba(32, 35, 77, 0.13) !important;
+}
+
+.highlight-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.highlight-card img {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 160px !important;
+  object-fit: cover !important;
+  background: #F8F8F5 !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #E9E8E1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.highlight-content {
+  position: static !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  padding: 18px 20px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  flex: 1 !important;
+}
+
+.highlight-tag {
+  display: inline-block !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #424B83 !important;
+  background: #E9E8E1 !important;
+  padding: 4px 10px !important;
+  border-radius: 4px !important;
+  margin-bottom: 12px !important;
+}
+
+.highlight-content h3 {
+  color: #20234D !important;
+  font-size: 1.04rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin: 0 0 12px !important;
+  padding-left: 10px !important;
+  border-left: 3px solid #D1B77E !important;
+  text-align: left !important;
+  max-width: 100% !important;
+}
+
+.highlight-content p {
+  display: block !important;
+  color: #555866 !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  margin: auto 0 0 !important;
+  text-align: left !important;
+}
+
+@media (max-width: 760px) {
+  .highlight-card {
+    flex-basis: 82vw !important;
+    width: 82vw !important;
+  }
+}
+
+
+/* =========================================================================
+   REFINEMENT UPDATES (v9)
+   ========================================================================= */
+
+/* 1 & 4. Ensure zero transition/animation on first & last sections of People and Gallery */
+.people-page .heading,
+.people-page #team,
+.people-page #team [data-reveal],
+.people-page #collaborators,
+.people-page #collaborators [data-reveal],
+.gallery-page .heading,
+.gallery-page .gallery-occasion:first-child,
+.gallery-page .gallery-occasion:first-child [data-reveal],
+.gallery-page .gallery-occasion:last-child,
+.gallery-page .gallery-occasion:last-child [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 2. Research & News & Articles: Images all on the LEFT side, text on the RIGHT side */
+#researchGrid .card:nth-child(even) .card-image-link,
+#newsGrid .card:nth-child(even) .card-image-link {
+  order: 0 !important;
+}
+#researchGrid .card,
+#newsGrid .card {
+  grid-template-columns: 44% 1fr !important;
+}
+@media (max-width: 820px) {
+  #researchGrid .card,
+  #newsGrid .card {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 3. Publications Page: Larger Images + Hover Enlargement Removed */
+.publication-item {
+  grid-template-columns: 360px 1fr !important;
+  gap: 32px !important;
+}
+.publication-item .publication-thumb {
+  width: 360px !important;
+  height: 245px !important;
+  flex: 0 0 360px !important;
+  cursor: default !important;
+  transition: none !important;
+}
+.publication-item .publication-thumb:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  z-index: 1 !important;
+}
+@media (max-width: 820px) {
+  .publication-item {
+    grid-template-columns: 1fr !important;
+  }
+  .publication-item .publication-thumb {
+    width: 100% !important;
+    height: 240px !important;
+    flex-basis: auto !important;
+  }
+}
+
+/* 4. Gallery Page: Black caption text + slightly larger caption font + larger occasion title */
+.gallery-occasion h2 {
+  font-size: 2rem !important;
+}
+.gallery-photo figcaption {
+  color: #000000 !important;
+  font-size: 1.08rem !important;
+  font-weight: 500 !important;
+}
+
+/* 5. People Page: Much larger font sizes for Team, Alumni, and Collaborators */
+.people-page .people-section-heading h2 {
+  font-size: 2.35rem !important;
+}
+.people-page .team-subheading {
+  font-size: 1.6rem !important;
+}
+.people-editorial-grid .card h3,
+.people-editorial-grid .alumni-card h3 {
+  font-size: 1.48rem !important;
+  line-height: 1.32 !important;
+}
+.people-editorial-grid .card p,
+.people-editorial-grid .alumni-card p,
+#alumniGrid .alumni-details .alumni-role {
+  font-size: 1.15rem !important;
+  line-height: 1.55 !important;
+}
+#alumniGrid .alumni-details .alumni-meta {
+  font-size: 1.06rem !important;
+  line-height: 1.6 !important;
+}
+.profile-pill-btn {
+  font-size: 0.96rem !important;
+  padding: 9px 16px !important;
+}
+
+/* 6. Homepage: Larger Hero Title Font Size */
+.hero h1,
+.hero-content.hero-centered h1 {
+  font-size: clamp(2.8rem, 5.4vw, 4.35rem) !important;
+  line-height: 1.15 !important;
+}
+
+/* Force Alumni section and cards to always be visible (prevents opacity: 0 blank scroll) */
+.people-page #alumni,
+.people-page #alumni [data-reveal],
+#alumniGrid,
+#alumniGrid .alumni-card,
+#alumniGrid [data-reveal] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+}
